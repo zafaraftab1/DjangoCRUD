@@ -1,0 +1,197 @@
+{% extends "test/base.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Student Record</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f6f8fd 0%, #f1f4f9 100%);
+            padding: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;  /* Reduced from 1200px */
+            background: white;
+            padding: 1.5rem;    /* Reduced from 2.5rem */
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin: 1rem auto;
+            overflow: hidden;
+        }
+
+        .header {
+            margin-bottom: 1.5rem;  /* Reduced from 2rem */
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e293b;
+            font-size: 1.5rem;    /* Reduced from 1.75rem */
+            font-weight: 700;
+            margin-bottom: 0.25rem;  /* Reduced from 0.5rem */
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;    /* Reduced from 1.5rem */
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.25rem;  /* Reduced from 0.5rem */
+            color: #334155;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;      /* Reduced from 0.875rem */
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;    /* Reduced from 10px */
+            background-color: #fff;
+            color: #1e293b;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        textarea {
+            min-height: 80px;     /* Reduced from 120px */
+            resize: vertical;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;    /* Reduced from 2.5rem */
+        }
+
+        button {
+            flex: 1;
+            padding: 0.75rem;      /* Reduced from 0.875rem */
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            max-width: 200px;      /* Added max-width */
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;            /* Reduced from 1.5rem */
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group input {
+            padding-left: 2.25rem;  /* Reduced from 2.5rem */
+        }
+
+        .input-group svg {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1rem;           /* Reduced from 1.25rem */
+            height: 1rem;
+            color: #94a3b8;
+        }
+
+        /* Preserving the essential hover/focus states */
+        input:hover, select:hover, textarea:hover {
+            border-color: #cbd5e1;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        button[type="submit"] {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        button[type="reset"] {
+            background-color: #f1f5f9;
+            color: #64748b;
+        }
+
+        .required::after {
+            content: "*";
+            color: #ef4444;
+            margin-left: 0.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+                margin: 0.5rem auto;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            button {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Add New Record</h1>
+            <p class="subtitle">Fill in the information below</p>
+        </div>
+
+        <form action="/add-student/" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="button-group">
+                <button type="submit">Save Record</button>
+                <button type="reset">Clear Form</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+{% endblock %}
